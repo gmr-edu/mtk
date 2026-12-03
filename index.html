@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis ASAS Matematika Kelas V - SD Islam Hidayatullah Taman Hudaya Martapura</title>
+  <style>
+    /* ==========================================================================
+       VARIABEL TEMA & RESET DASAR (RAMAH ANAK SD, MANDIRI TANPA EKSTERNAL)
+       ========================================================================== */
+    :root {
+      --bg-page: #f0f9ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f8fafc;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --accent-green: #16a34a;
+      --accent-green-bg: #dcfce7;
+      --accent-red: #dc2626;
+      --accent-red-bg: #fee2e2;
+      --accent-amber: #d97706;
+      --accent-amber-bg: #fef3c7;
+      --accent-purple: #7c3aed;
+      --accent-purple-bg: #ede9fe;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(2, 132, 199, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 35%, #f8fafc 100%);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 96px;
+    }
+
+    /* ==========================================================================
+       HEADER IDENTITAS KUIS & STICKY PROGRESS BAR
+       ========================================================================== */
+    .school-header {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+      color: #ffffff;
+      padding: 20px 16px 24px;
+      box-shadow: 0 6px 20px rgba(3, 105, 161, 0.22);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .school-banner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .school-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .school-title-group {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .school-kicker {
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .school-name {
+      font-size: clamp(1.15rem, 3vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .exam-meta {
+      font-size: 0.92rem;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .sticky-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #bae6fd;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+      padding: 12px 16px;
+    }
+
+    .toolbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .student-input-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .student-input-box label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .student-input-box input {
+      flex: 1;
+      padding: 9px 14px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .student-input-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+    }
+
+    .progress-summary {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #7dd3fc;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0369a1, #075985);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-success:hover {
+      background: linear-gradient(135deg, #15803d, #166534);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid #7dd3fc;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+    }
+
+    .btn-amber:hover {
+      background: linear-gradient(135deg, #d97706, #b45309);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #16a34a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* ==========================================================================
+       NAVIGASI NOMOR SOAL CEPAT (COLLAPSIBLE / COMPACT GRID)
+       ========================================================================== */
+    .nav-drawer {
+      margin-top: 18px;
+      background: var(--bg-card);
+      border: 2px solid #bae6fd;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .nav-drawer-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+    }
+
+    .nav-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
+    }
+
+    .num-btn {
+      height: 36px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .num-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .num-btn.answered {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .num-btn.review-correct {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+    }
+
+    .num-btn.review-wrong {
+      background: var(--accent-red);
+      color: #ffffff;
+      border-color: var(--accent-red);
+    }
+
+    /* ==========================================================================
+       PESAN NOTIFIKASI / VALIDASI (PENGGANTI ALERT)
+       ========================================================================== */
+    .alert-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--accent-amber);
+      background: var(--accent-amber-bg);
+      color: #78350f;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .alert-box.show {
+      display: flex;
+    }
+
+    .alert-box button {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    /* ==========================================================================
+       KARTU HASIL & MODE REVIEW SETELAH DIKUMPULKAN
+       ========================================================================== */
+    .result-card {
+      margin-top: 20px;
+      background: var(--bg-card);
+      border: 2px solid #7dd3fc;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: none;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .score-badge {
+      background: linear-gradient(135deg, #0284c7, #16a34a);
+      color: #ffffff;
+      padding: 14px 22px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      min-width: 150px;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+    }
+
+    .score-value {
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.95;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      border: 1.5px solid #e2e8f0;
+    }
+
+    .stat-box.correct {
+      background: var(--accent-green-bg);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .stat-box.wrong {
+      background: var(--accent-red-bg);
+      border-color: #fca5a5;
+      color: #7f1d1d;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .stat-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .summary-table-wrap {
+      margin-top: 18px;
+      max-height: 260px;
+      overflow-y: auto;
+      border: 1.5px solid #e2e8f0;
+      border-radius: var(--radius-md);
+    }
+
+    table.summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.summary-table th,
+    table.summary-table td {
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    table.summary-table th {
+      background: #f1f5f9;
+      position: sticky;
+      top: 0;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .tag-benar {
+      background: var(--accent-green-bg);
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .tag-salah {
+      background: var(--accent-red-bg);
+      color: #991b1b;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .result-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       DAFTAR SOAL & OPSI JAWABAN
+       ========================================================================== */
+    .quiz-section-title {
+      margin-top: 24px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quiz-section-title h2 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .instruction-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .question-card.answered-card {
+      border-color: #93c5fd;
+    }
+
+    .question-card.review-is-correct {
+      border-color: #4ade80;
+      background: #fafffb;
+    }
+
+    .question-card.review-is-wrong {
+      border-color: #f87171;
+      background: #fffafa;
+    }
+
+    .question-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .q-number {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid #7dd3fc;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-main);
+      flex: 1;
+    }
+
+    .svg-container {
+      margin: 12px 0 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .options-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.96rem;
+    }
+
+    .option-label:hover {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+
+    .option-label input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-main);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .option-label.selected {
+      border-color: #0284c7;
+      background: #e0f2fe;
+    }
+
+    .option-label.selected .option-key {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .option-label.correct-answer {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .option-label.correct-answer .option-key {
+      background: #16a34a !important;
+      color: #ffffff !important;
+      border-color: #16a34a !important;
+    }
+
+    .option-label.wrong-answer {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+      color: #7f1d1d;
+    }
+
+    .option-label.wrong-answer .option-key {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border-color: #dc2626 !important;
+    }
+
+    .review-feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .review-feedback.show {
+      display: block;
+    }
+
+    .review-feedback.ok {
+      background: var(--accent-green-bg);
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .review-feedback.no {
+      background: var(--accent-red-bg);
+      color: #7f1d1d;
+      border: 1px solid #fca5a5;
+    }
+
+    /* ==========================================================================
+       PECAHAN MATEMATIKA (FRACTION DISPLAY)
+       ========================================================================== */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.05;
+      margin: 0 2px;
+      font-size: 0.88em;
+    }
+
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0;
+    }
+
+    /* ==========================================================================
+       FOOTER & FLOATING SUBMIT BAR
+       ========================================================================== */
+    .bottom-submit-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 2px solid #bae6fd;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+      padding: 10px 16px;
+    }
+
+    .bottom-bar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-status {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .page-footer {
+      text-align: center;
+      padding: 24px 16px 16px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .school-badge {
+        width: 52px;
+        height: 52px;
+      }
+      .question-card {
+        padding: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HEADER IDENTITAS KUIS
+       ======================================================================== -->
+  <header class="school-header">
+    <div class="container">
+      <div class="school-banner">
+        <div class="school-badge" aria-hidden="true">
+          <!-- Logo SVG Sekolah Ramah Anak -->
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 5L6 16V20H42V16L24 5Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="10" y="20" width="28" height="20" rx="3" fill="#FFFFFF" fill-opacity="0.92"/>
+            <path d="M18 40V28H30V40" stroke="#0369A1" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="24" cy="14" r="2.5" fill="#0369A1"/>
+          </svg>
+        </div>
+        <div class="school-title-group">
+          <span class="school-kicker">ASESMEN SUMATIF AKHIR SEMESTER (ASAS) GANJIL</span>
+          <h1 class="school-name">SD Islam Hidayatullah Taman Hudaya Martapura</h1>
+          <p class="exam-meta">
+            Mata Pelajaran: <strong>Matematika</strong> &bull; Kelas: <strong>V (Lima)</strong> &bull; Tahun Pelajaran: <strong>2026/2027</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       STICKY TOOLBAR: INPUT NAMA SISWA, PROGRES & TOMBOL KUMPULKAN
+       ======================================================================== -->
+  <div class="sticky-toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-top">
+        <div class="student-input-box">
+          <label for="studentName">Nama Siswa:</label>
+          <input
+            type="text"
+            id="studentName"
+            placeholder="Ketik nama lengkapmu di sini..."
+            autocomplete="name"
+          />
+        </div>
+        <div class="progress-summary">
+          <span class="progress-pill" id="progressText">Terjawab: 0 / 40</span>
+          <button type="button" class="btn btn-outline" id="toggleNavBtn" onclick="toggleNavDrawer()">
+            Daftar Nomor
+          </button>
+          <button type="button" class="btn btn-success" id="topSubmitBtn" onclick="submitQuiz()">
+            Kumpulkan Jawaban
+          </button>
+        </div>
+      </div>
+      <div class="progress-bar-track" aria-label="Progres pengerjaan soal">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- Kotak Notifikasi / Validasi (tanpa alert()) -->
+    <div class="alert-box" id="alertBox" role="alert">
+      <span id="alertMessage">Pesan pemberitahuan</span>
+      <button type="button" onclick="hideAlert()" aria-label="Tutup pesan">&times;</button>
+    </div>
+
+    <!-- Navigasi Cepat Nomor Soal 1 - 40 -->
+    <section class="nav-drawer" id="navDrawer" aria-label="Navigasi nomor soal">
+      <div class="nav-drawer-header">
+        <span class="nav-drawer-title">Navigasi Soal (1 &ndash; 40)</span>
+        <div class="nav-legend">
+          <span><i class="legend-dot" style="background:#f8fafc;border:1.5px solid #cbd5e1;"></i>Belum</span>
+          <span><i class="legend-dot" style="background:#0284c7;"></i>Terjawab</span>
+          <span><i class="legend-dot" style="background:#16a34a;"></i>Benar</span>
+          <span><i class="legend-dot" style="background:#dc2626;"></i>Salah</span>
+        </div>
+      </div>
+      <div class="number-grid" id="numberGrid"></div>
+    </section>
+
+    <!-- ======================================================================
+         PANEL HASIL NILAI & RINGKASAN PER NOMOR (MUNCUL SETELAH KUMPULKAN)
+         ====================================================================== -->
+    <section class="result-card" id="resultCard" aria-live="polite">
+      <div class="result-header">
+        <div>
+          <p style="font-size:0.85rem;color:#0284c7;font-weight:800;text-transform:uppercase;">Rekapitulasi Hasil ASAS</p>
+          <h2 id="resultStudentTitle" style="font-size:1.35rem;font-weight:800;margin-top:2px;">Hasil Kuis Siswa</h2>
+          <p id="resultEncouragement" style="color:var(--text-muted);font-size:0.95rem;margin-top:4px;"></p>
+        </div>
+        <div class="score-badge">
+          <div class="score-label">Nilai Akhir</div>
+          <div class="score-value" id="finalScore">0</div>
+          <div style="font-size:0.78rem;opacity:0.9;">Skala 0 &ndash; 100</div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box correct">
+          <div class="stat-num" id="correctCount">0</div>
+          <div class="stat-text">Jawaban Benar</div>
+        </div>
+        <div class="stat-box wrong">
+          <div class="stat-num" id="wrongCount">0</div>
+          <div class="stat-text">Jawaban Salah / Kosong</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="answeredCountResult">0 / 40</div>
+          <div class="stat-text">Soal Terjawab</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" onclick="scrollToFirstQuestion()">
+          Lihat Pembahasan di Soal
+        </button>
+        <button type="button" class="btn btn-amber" onclick="retryQuiz()">
+          Ulangi Kuis
+        </button>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Jawaban Kamu</th>
+              <th>Kunci</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="summaryTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DAFTAR 40 SOAL PILIHAN GANDA
+         ====================================================================== -->
+    <div class="quiz-section-title" id="questionsStart">
+      <h2>Daftar Soal Pilihan Ganda (40 Soal)</h2>
+      <span class="instruction-note">Pilih satu jawaban paling tepat (A, B, C, atau D)</span>
+    </div>
+
+    <form id="quizForm" onsubmit="event.preventDefault(); submitQuiz();">
+      <div id="questionsContainer"></div>
+    </form>
+
+    <footer class="page-footer">
+      SD Islam Hidayatullah Taman Hudaya Martapura &bull; ASAS Ganjil Matematika Kelas V (TP 2026/2027) &bull; Selamat Mengerjakan!
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       BAR BAWAH KUMPULKAN / ULANGI KUIS
+       ======================================================================== -->
+  <div class="bottom-submit-bar">
+    <div class="bottom-bar-inner">
+      <span class="bottom-status" id="bottomStatusText">0 dari 40 soal telah dijawab</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-amber" id="bottomRetryBtn" onclick="retryQuiz()" style="display:none;">
+          Ulangi Kuis
+        </button>
+        <button type="button" class="btn btn-success" id="bottomSubmitBtn" onclick="submitQuiz()">
+          Kumpulkan Jawaban
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       DATA 40 SOAL ASAS GANJIL MATEMATIKA KELAS V (SESUAI NASKAH PDF)
+       ======================================================================== */
+    const QUESTIONS = [
+      {
+        no: 1,
+        text: "Bilangan 63.891 dibaca ....",
+        options: {
+          A: "enam ribu tiga ratus delapan puluh sembilan",
+          B: "enam puluh tiga ribu delapan ratus sembilan puluh satu",
+          C: "enam puluh tiga ribu sembilan ratus",
+          D: "enam puluh tiga ratus"
+        },
+        correct: "B",
+        explanation: "63.891 terdiri atas 63 ribuan, 8 ratusan, 9 puluhan, dan 1 satuan, sehingga dibaca enam puluh tiga ribu delapan ratus sembilan puluh satu."
+      },
+      {
+        no: 2,
+        text: "Angka 4 pada bilangan 64.509 menempati ....",
+        options: {
+          A: "puluh ribuan",
+          B: "ribuan",
+          C: "ratusan",
+          D: "puluhan"
+        },
+        correct: "B",
+        explanation: "Pada bilangan 64.509: angka 6 = puluh ribuan, angka 4 = ribuan, angka 5 = ratusan, angka 0 = puluhan, angka 9 = satuan."
+      },
+      {
+        no: 3,
+        text: "Perhatikan gambar di bawah ini! Urutkan harga buah di atas dari harga yang paling murah ....",
+        svgType: "soal3",
+        options: {
+          A: "Rp. 500.00 - Rp. 1.500.00 - Rp. 1.000.00 - Rp. 2.500.00",
+          B: "Rp. 1.000.00 - Rp. 1.500.00 - Rp. 2.500.00 - Rp. 500.00",
+          C: "Rp. 500.00 - RP. 1.000.00 - Rp. 1.500.00 - Rp. 2.500.00",
+          D: "Rp. 1.500.00 - Rp. 2.500.00 - Rp. 1.000.00 - Rp. 500.00"
+        },
+        correct: "C",
+        explanation: "Urutan dari yang paling murah (terkecil): Rp 500,00, lalu Rp 1.000,00, Rp 1.500,00, dan paling mahal Rp 2.500,00."
+      },
+      {
+        no: 4,
+        text: "Hasil perbandingan 56.092 ... 56.029 adalah ....",
+        options: {
+          A: ">",
+          B: "<",
+          C: "=",
+          D: "≠"
+        },
+        correct: "A",
+        explanation: "Puluhan sama (9 > 2 pada 56.092 dan 56.029), maka 56.092 lebih besar daripada 56.029 (>)."
+      },
+      {
+        no: 5,
+        text: "Urutan bilangan di bawah ini dari yang terkecil ke terbesar adalah 36.758; 36.875; 36.587; 36.857 ....",
+        options: {
+          A: "36.587 < 36.758 < 36.857 < 36.875",
+          B: "36.587 < 36.758 < 36.875 < 36.857",
+          C: "36.758 < 36.587 < 36.857 < 36.875",
+          D: "36.875 < 36.857 < 36.758 < 36.587"
+        },
+        correct: "A",
+        explanation: "Urutan dari yang terkecil: 36.587, kemudian 36.758, 36.857, dan terbesar 36.875."
+      },
+      {
+        no: 6,
+        text: "Hasil komposisi dari 10.000 + 9.000 + 300 + 20 + 7 adalah ....",
+        options: {
+          A: "19.237",
+          B: "19.723",
+          C: "19.327",
+          D: "19.732"
+        },
+        correct: "C",
+        explanation: "10.000 + 9.000 = 19.000, ditambah 300 + 20 + 7 = 327, hasilnya adalah 19.327."
+      },
+      {
+        no: 7,
+        text: "Bilangan 45.382 diuraikan menjadi ....",
+        options: {
+          A: "4000 + 500 + 30 + 8",
+          B: "40.000 + 500 + 300 + 80 + 2",
+          C: "40.000 + 5.000 + 300 + 80 + 2",
+          D: "40.000 + 5.000 + 300 + 80"
+        },
+        correct: "C",
+        explanation: "45.382 = 40.000 + 5.000 + 300 + 80 + 2."
+      },
+      {
+        no: 8,
+        text: "Hasil dari 15.750 + 590 adalah ....",
+        options: {
+          A: "17.770",
+          B: "17.340",
+          C: "16.350",
+          D: "16.340"
+        },
+        correct: "D",
+        explanation: "15.750 + 590 = 16.340."
+      },
+      {
+        no: 9,
+        text: "Hasil dari 45.320 - 12.658 adalah ....",
+        options: {
+          A: "32.662",
+          B: "32.672",
+          C: "32.682",
+          D: "32.692"
+        },
+        correct: "A",
+        explanation: "45.320 - 12.658 = 32.662."
+      },
+      {
+        no: 10,
+        text: "Hasil dari 325 × 46 adalah ....",
+        options: {
+          A: "14.750",
+          B: "14.850",
+          C: "14.950",
+          D: "15.250"
+        },
+        correct: "C",
+        explanation: "325 × 46 = (325 × 6) + (325 × 40) = 1.950 + 13.000 = 14.950."
+      },
+      {
+        no: 11,
+        text: "Kelipatan dari 6 yang benar adalah ....",
+        options: {
+          A: "6, 9, 12, 15",
+          B: "6, 12, 18, 24",
+          C: "6, 8, 10, 12",
+          D: "6, 14, 20, 26"
+        },
+        correct: "B",
+        explanation: "Kelipatan 6 diperoleh dengan mengalikan 6 dengan 1, 2, 3, 4, ... yaitu 6, 12, 18, 24, ..."
+      },
+      {
+        no: 12,
+        text: "Kelipatan persekutuan dari 9 dan 12 adalah ....",
+        options: {
+          A: "18",
+          B: "24",
+          C: "27",
+          D: "36"
+        },
+        correct: "D",
+        explanation: "Kelipatan 9: 9, 18, 27, 36, ...; Kelipatan 12: 12, 24, 36, ... Kelipatan persekutuannya adalah 36."
+      },
+      {
+        no: 13,
+        text: "Faktor dari 12 adalah ....",
+        options: {
+          A: "1, 2, 3, 4, 6, 12",
+          B: "1, 2, 5, 10, 12",
+          C: "1, 3, 5, 15",
+          D: "1, 2, 4, 8, 12"
+        },
+        correct: "A",
+        explanation: "Bilangan-bilangan yang habis membagi 12 adalah 1, 2, 3, 4, 6, dan 12."
+      },
+      {
+        no: 14,
+        text: "Faktor persekutuan dari 12 dan 16 adalah ....",
+        options: {
+          A: "1, 2, 4",
+          B: "1, 2, 3",
+          C: "1, 2, 8",
+          D: "1, 2, 6"
+        },
+        correct: "A",
+        explanation: "Faktor 12: 1, 2, 3, 4, 6, 12; Faktor 16: 1, 2, 4, 8, 16. Faktor persekutuannya adalah 1, 2, dan 4."
+      },
+      {
+        no: 15,
+        text: "Faktorisasi prima dari 20 adalah ....",
+        options: {
+          A: "4 × 5",
+          B: "2 × 2 × 5",
+          C: "10 × 2",
+          D: "20 × 1"
+        },
+        correct: "B",
+        explanation: "20 = 2 × 10 = 2 × 2 × 5. Semua faktornya adalah bilangan prima."
+      },
+      {
+        no: 16,
+        text: "Perhatikan gambar di bawah ini! Faktorisasi prima dari gambar di samping adalah ....",
+        svgType: "soal16",
+        options: {
+          A: "2 + 3 + 5",
+          B: "2 × 3 × 5",
+          C: "2 × 3 + 6",
+          D: "2 + 3 × 5"
+        },
+        correct: "B",
+        explanation: "Dari pohon faktor 30, cabang primanya adalah 2, 3, dan 5, sehingga faktorisasi primanya 2 × 3 × 5."
+      },
+      {
+        no: 17,
+        text: "KPK dari 20 dan 30 adalah ....",
+        options: {
+          A: "30",
+          B: "40",
+          C: "50",
+          D: "60"
+        },
+        correct: "D",
+        explanation: "Kelipatan 20: 20, 40, 60, ...; Kelipatan 30: 30, 60, ... KPK dari 20 dan 30 adalah 60."
+      },
+      {
+        no: 18,
+        text: "FPB dari 18 dan 24 adalah ....",
+        options: {
+          A: "2",
+          B: "3",
+          C: "6",
+          D: "12"
+        },
+        correct: "C",
+        explanation: "Faktor 18: 1, 2, 3, 6, 9, 18; Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24. FPB-nya adalah 6."
+      },
+      {
+        no: 19,
+        text: "Ibu memiliki 30 buah jeruk dan 45 buah apel. Buah-buahan tersebut akan dimasukkan ke dalam beberapa kantong plastik dengan jumlah jeruk dan apel yang sama banyak di setiap kantong. Berapa kantong plastik paling banyak yang dibutuhkan ibu?",
+        options: {
+          A: "15",
+          B: "30",
+          C: "45",
+          D: "60"
+        },
+        correct: "A",
+        explanation: "Jumlah kantong paling banyak sama dengan FPB dari 30 dan 45, yaitu 15 kantong (masing-masing berisi 2 jeruk dan 3 apel)."
+      },
+      {
+        no: 20,
+        text: "Lampu merah menyala setiap 40 detik dan lampu kuning menyala setiap 60 detik. Jika keduanya menyala bersamaan pada saat ini, setelah berapa detik keduanya akan menyala bersamaan lagi?",
+        options: {
+          A: "90",
+          B: "100",
+          C: "110",
+          D: "120"
+        },
+        correct: "D",
+        explanation: "Waktu menyala bersamaan lagi adalah KPK dari 40 dan 60, yaitu 120 detik."
+      },
+      {
+        no: 21,
+        text: "Perhatikan gambar di bawah! Nilai pecahan yang diarsir pada gambar di samping adalah ....",
+        svgType: "soal21",
+        options: {
+          A: '<span class="frac"><span class="num">2</span><span class="den">12</span></span>',
+          B: '<span class="frac"><span class="num">10</span><span class="den">12</span></span>',
+          C: '<span class="frac"><span class="num">2</span><span class="den">10</span></span>',
+          D: '<span class="frac"><span class="num">10</span><span class="den">10</span></span>'
+        },
+        correct: "B",
+        explanation: "Terdapat 12 bagian sama besar dan 10 bagian diarsir, sehingga pecahannya adalah 10/12."
+      },
+      {
+        no: 22,
+        text: "Gambar yang menunjukkan nilai pecahan 2/7 adalah ....",
+        svgType: "soal22",
+        options: {
+          A: "Gambar A",
+          B: "Gambar B",
+          C: "Gambar C",
+          D: "Gambar D"
+        },
+        correct: "A",
+        explanation: "Gambar A memiliki 7 bagian sama besar dengan 2 bagian diarsir (2/7). Gambar B = 3/7, Gambar C = 4/7, Gambar D = 5/7."
+      },
+      {
+        no: 23,
+        text: 'Tanda yang tepat untuk mengisi titik-titik <span class="frac"><span class="num">7</span><span class="den">5</span></span> ... <span class="frac"><span class="num">4</span><span class="den">5</span></span> adalah ....',
+        options: {
+          A: ">",
+          B: "<",
+          C: "=",
+          D: "≠"
+        },
+        correct: "A",
+        explanation: "Karena penyebutnya sama-sama 5 dan 7 > 4, maka 7/5 > 4/5."
+      },
+      {
+        no: 24,
+        text: 'Tanda yang tepat untuk mengisi titik-titik <span class="frac"><span class="num">6</span><span class="den">5</span></span> ... <span class="frac"><span class="num">7</span><span class="den">7</span></span> adalah ....',
+        options: {
+          A: ">",
+          B: "<",
+          C: "=",
+          D: "≠"
+        },
+        correct: "A",
+        explanation: "6/5 = 1,2 sedangkan 7/7 = 1. Karena 1,2 > 1, maka 6/5 > 7/7."
+      },
+      {
+        no: 25,
+        text: 'Tanda yang tepat untuk mengisi titik-titik <span class="frac"><span class="num">2</span><span class="den">9</span></span> ... <span class="frac"><span class="num">2</span><span class="den">8</span></span> adalah ....',
+        options: {
+          A: ">",
+          B: "<",
+          C: "=",
+          D: "≠"
+        },
+        correct: "B",
+        explanation: "Pembilangnya sama (2). Semakin besar penyebutnya, semakin kecil bagiannya, sehingga 2/9 < 2/8."
+      },
+      {
+        no: 26,
+        text: 'Tanda yang tepat untuk mengisi titik-titik <span class="frac"><span class="num">2</span><span class="den">12</span></span> ... <span class="frac"><span class="num">4</span><span class="den">8</span></span> adalah ....',
+        options: {
+          A: ">",
+          B: "<",
+          C: "=",
+          D: "≠"
+        },
+        correct: "B",
+        explanation: "2/12 = 1/6 (sekitar 0,17) dan 4/8 = 1/2 (0,5). Jadi 2/12 < 4/8."
+      },
+      {
+        no: 27,
+        text: 'Hasil dari <span class="frac"><span class="num">2</span><span class="den">5</span></span> + <span class="frac"><span class="num">7</span><span class="den">5</span></span> adalah ....',
+        options: {
+          A: '<span class="frac"><span class="num">9</span><span class="den">10</span></span>',
+          B: '<span class="frac"><span class="num">9</span><span class="den">5</span></span>',
+          C: '<span class="frac"><span class="num">15</span><span class="den">25</span></span>',
+          D: '<span class="frac"><span class="num">9</span><span class="den">25</span></span>'
+        },
+        correct: "B",
+        explanation: "Penyebut sudah sama (5), jumlahkan pembilangnya: 2 + 7 = 9, hasilnya 9/5."
+      },
+      {
+        no: 28,
+        text: 'Hasil dari <span class="frac"><span class="num">4</span><span class="den">7</span></span> + <span class="frac"><span class="num">7</span><span class="den">9</span></span> adalah ....',
+        options: {
+          A: '<span class="frac"><span class="num">22</span><span class="den">16</span></span>',
+          B: '<span class="frac"><span class="num">11</span><span class="den">16</span></span>',
+          C: '<span class="frac"><span class="num">85</span><span class="den">63</span></span>',
+          D: '1 <span class="frac"><span class="num">22</span><span class="den">63</span></span>'
+        },
+        correct: "C",
+        explanation: "Samakan penyebut menjadi 63: (36/63) + (49/63) = 85/63."
+      },
+      {
+        no: 29,
+        text: 'Hasil dari <span class="frac"><span class="num">15</span><span class="den">9</span></span> - <span class="frac"><span class="num">3</span><span class="den">9</span></span> adalah ....',
+        options: {
+          A: '<span class="frac"><span class="num">12</span><span class="den">9</span></span>',
+          B: '<span class="frac"><span class="num">45</span><span class="den">81</span></span>',
+          C: "12",
+          D: '<span class="frac"><span class="num">45</span><span class="den">9</span></span>'
+        },
+        correct: "A",
+        explanation: "Kurangkan pembilang karena penyebut sama-sama 9: 15 - 3 = 12, hasilnya 12/9."
+      },
+      {
+        no: 30,
+        text: 'Hasil dari <span class="frac"><span class="num">12</span><span class="den">4</span></span> - <span class="frac"><span class="num">5</span><span class="den">3</span></span> adalah ....',
+        options: {
+          A: '<span class="frac"><span class="num">7</span><span class="den">1</span></span>',
+          B: '<span class="frac"><span class="num">17</span><span class="den">12</span></span>',
+          C: '<span class="frac"><span class="num">7</span><span class="den">12</span></span>',
+          D: '<span class="frac"><span class="num">16</span><span class="den">12</span></span>'
+        },
+        correct: "D",
+        explanation: "Samakan penyebut menjadi 12: (36/12) - (20/12) = 16/12."
+      },
+      {
+        no: 31,
+        text: "Bangun yang merupakan segitiga sama kaki adalah ....",
+        svgType: "soal31",
+        options: {
+          A: "Segitiga A (semua sisi berbeda)",
+          B: "Segitiga B (dua sisi sama panjang)",
+          C: "Segitiga C (tiga sisi sama panjang)",
+          D: "Segitiga D (segitiga siku-siku sembarang)"
+        },
+        correct: "B",
+        explanation: "Segitiga sama kaki memiliki tepat dua sisi yang sama panjang (ditandai dengan garis strip sama pada kedua kakinya, yaitu Segitiga B)."
+      },
+      {
+        no: 32,
+        text: "Yang dimaksud dengan keliling bangun datar adalah ....",
+        options: {
+          A: "jarak dari satu titik ke titik lain",
+          B: "jumlah panjang sisi-sisi bangun datar",
+          C: "luas bangun datar",
+          D: "garis tengah pada bangun datar"
+        },
+        correct: "B",
+        explanation: "Keliling bangun datar adalah jumlah panjang seluruh sisi yang membatasi bangun datar tersebut."
+      },
+      {
+        no: 33,
+        text: "Rumus umum keliling segitiga adalah ....",
+        options: {
+          A: "alas × tinggi",
+          B: "sisi + sisi + sisi",
+          C: "jumlah semua panjang sisi",
+          D: "alas × sisi miring"
+        },
+        correct: "B",
+        explanation: "Keliling segitiga dihitung dengan menjumlahkan ketiga sisinya: sisi + sisi + sisi."
+      },
+      {
+        no: 34,
+        text: "Perhatikan gambar di bawah! Keliling bangun di samping adalah ... cm.",
+        svgType: "soal34",
+        options: {
+          A: "30",
+          B: "45",
+          C: "40",
+          D: "50"
+        },
+        correct: "A",
+        explanation: "Keliling persegi panjang = 2 × (panjang + lebar) = 2 × (10 + 5) = 2 × 15 = 30 cm."
+      },
+      {
+        no: 35,
+        text: "Perhatikan gambar di bawah! Keliling bangun di samping adalah ... cm.",
+        svgType: "soal35",
+        options: {
+          A: "35",
+          B: "60",
+          C: "55",
+          D: "48"
+        },
+        correct: "D",
+        explanation: "Keliling bangun = 12 + 8 + 18 + 10 = 48 cm."
+      },
+      {
+        no: 36,
+        text: "Yang dimaksud dengan luas suatu bangun datar adalah ....",
+        options: {
+          A: "panjang keliling bangun datar",
+          B: "ukuran besarnya daerah yang ditempati bangun datar",
+          C: "jumlah sisi pada bangun datar",
+          D: "banyaknya titik sudut pada bangun datar"
+        },
+        correct: "B",
+        explanation: "Luas bangun datar adalah besarnya daerah atau permukaan yang dibatasi oleh sisi-sisi bangun datar."
+      },
+      {
+        no: 37,
+        text: "Satuan yang tepat untuk mengukur luas adalah ....",
+        options: {
+          A: "cm",
+          B: "cm²",
+          C: "liter",
+          D: "meter"
+        },
+        correct: "B",
+        explanation: "Satuan luas menggunakan pangkat dua (persegi), misalnya cm² atau m²."
+      },
+      {
+        no: 38,
+        text: "Rumus luas persegi adalah ....",
+        options: {
+          A: "s × s",
+          B: "p × l",
+          C: "1/2 × a × t",
+          D: "alas × tinggi"
+        },
+        correct: "A",
+        explanation: "Luas persegi adalah sisi × sisi (s × s)."
+      },
+      {
+        no: 39,
+        text: "Luas persegi panjang yang memiliki panjang 10 cm dan lebarnya 3 cm yaitu ....",
+        options: {
+          A: "40 cm²",
+          B: "30 cm²",
+          C: "13 cm²",
+          D: "23 cm²"
+        },
+        correct: "B",
+        explanation: "Luas persegi panjang = panjang × lebar = 10 cm × 3 cm = 30 cm²."
+      },
+      {
+        no: 40,
+        text: "Perhatikan gambar di bawah! Luas bangun di atas adalah ....",
+        svgType: "soal40",
+        options: {
+          A: "49 cm²",
+          B: "3.744 cm²",
+          C: "288 cm²",
+          D: "736 cm²"
+        },
+        correct: "C",
+        explanation: "Berdasarkan kunci soal pada naskah, perhitungan yang mengarah ke 288 cm² adalah 24 × 12 = 288 cm²."
+      }
+    ];
+
+    /* ========================================================================
+       FUNGSI GENERATOR ILUSTRASI SVG (SOAL 3, 16, 21, 22, 31, 34, 35, 40)
+       ======================================================================== */
+    function renderQuestionSVG(type) {
+      try {
+        if (type === "soal3") {
+          return `
+            <svg width="540" height="125" viewBox="0 0 540 125" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daftar harga buah">
+              <!-- Kartu 1: Rp 1.500,00 -->
+              <rect x="8" y="8" width="122" height="108" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+              <circle cx="69" cy="46" r="20" fill="#f97316"/>
+              <path d="M69 26 Q73 18 79 20" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <text x="69" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Rp 1.500,00</text>
+              <text x="69" y="104" text-anchor="middle" font-size="11" fill="#64748b">Buah 1</text>
+
+              <!-- Kartu 2: Rp 1.000,00 -->
+              <rect x="140" y="8" width="122" height="108" rx="12" fill="#fefce8" stroke="#facc15" stroke-width="2"/>
+              <ellipse cx="201" cy="46" rx="22" ry="16" fill="#eab308"/>
+              <path d="M201 30 L204 22" stroke="#65a30d" stroke-width="3" stroke-linecap="round"/>
+              <text x="201" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Rp 1.000,00</text>
+              <text x="201" y="104" text-anchor="middle" font-size="11" fill="#64748b">Buah 2</text>
+
+              <!-- Kartu 3: Rp 500,00 -->
+              <rect x="272" y="8" width="122" height="108" rx="12" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+              <circle cx="333" cy="46" r="19" fill="#ef4444"/>
+              <path d="M333 27 Q329 19 324 21" stroke="#16a34a" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <text x="333" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Rp 500,00</text>
+              <text x="333" y="104" text-anchor="middle" font-size="11" fill="#64748b">Buah 3</text>
+
+              <!-- Kartu 4: Rp 2.500,00 -->
+              <rect x="404" y="8" width="128" height="108" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+              <circle cx="468" cy="46" r="21" fill="#22c55e"/>
+              <circle cx="461" cy="41" r="2" fill="#ffffff"/>
+              <circle cx="474" cy="45" r="2" fill="#ffffff"/>
+              <circle cx="466" cy="53" r="2" fill="#ffffff"/>
+              <text x="468" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Rp 2.500,00</text>
+              <text x="468" y="104" text-anchor="middle" font-size="11" fill="#64748b">Buah 4</text>
+            </svg>
+          `;
+        }
+
+        if (type === "soal16") {
+          return `
+            <svg width="260" height="155" viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pohon faktor bilangan 30">
+              <!-- Akar 30 -->
+              <circle cx="130" cy="24" r="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="130" y="29" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">30</text>
+
+              <!-- Cabang ke 2 dan 15 -->
+              <line x1="117" y1="38" x2="75" y2="70" stroke="#64748b" stroke-width="2"/>
+              <line x1="143" y1="38" x2="180" y2="70" stroke="#64748b" stroke-width="2"/>
+
+              <circle cx="70" cy="82" r="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="70" y="87" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">2</text>
+
+              <circle cx="185" cy="82" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+              <text x="185" y="87" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">15</text>
+
+              <!-- Cabang dari 15 ke 3 dan 5 -->
+              <line x1="175" y1="96" x2="148" y2="122" stroke="#64748b" stroke-width="2"/>
+              <line x1="195" y1="96" x2="222" y2="122" stroke="#64748b" stroke-width="2"/>
+
+              <circle cx="142" cy="133" r="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="142" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">3</text>
+
+              <circle cx="226" cy="133" r="15" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <text x="226" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">5</text>
+            </svg>
+          `;
+        }
+
+        if (type === "soal21") {
+          // Grid 3 kolom x 4 baris = 12 kotak, 10 kotak diarsir (biru langit), 2 kotak putih
+          let cells = "";
+          const cols = 4;
+          const rows = 3;
+          const cellW = 46;
+          const cellH = 38;
+          const startX = 20;
+          const startY = 14;
+          let idx = 0;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              idx++;
+              const x = startX + c * cellW;
+              const y = startY + r * cellH;
+              const fill = idx <= 10 ? "#38bdf8" : "#ffffff";
+              cells += `<rect x="${x}" y="${y}" width="${cellW}" height="${cellH}" fill="${fill}" stroke="#0f172a" stroke-width="2"/>`;
+            }
+          }
+
+          return `
+            <svg width="224" height="142" viewBox="0 0 224 142" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gambar pecahan 10 dari 12 bagian diarsir">
+              ${cells}
+            </svg>
+          `;
+        }
+
+        if (type === "soal22") {
+          // 4 balok 7 bagian: A = 2/7, B = 3/7, C = 4/7, D = 5/7
+          const configs = [
+            { label: "A", shaded: 2, x: 12 },
+            { label: "B", shaded: 3, x: 146 },
+            { label: "C", shaded: 4, x: 280 },
+            { label: "D", shaded: 5, x: 414 }
+          ];
+
+          let blocks = "";
+          configs.forEach(cfg => {
+            blocks += `<text x="${cfg.x + 56}" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">Gambar ${cfg.label}</text>`;
+            const partW = 112 / 7;
+            for (let i = 0; i < 7; i++) {
+              const px = cfg.x + i * partW;
+              const fill = i < cfg.shaded ? "#38bdf8" : "#ffffff";
+              blocks += `<rect x="${px.toFixed(1)}" y="32" width="${partW.toFixed(1)}" height="42" fill="${fill}" stroke="#1e293b" stroke-width="1.8"/>`;
+            }
+          });
+
+          return `
+            <svg width="540" height="90" viewBox="0 0 540 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat pilihan gambar pecahan">
+              ${blocks}
+            </svg>
+          `;
+        }
+
+        if (type === "soal31") {
+          return `
+            <svg width="540" height="130" viewBox="0 0 540 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Empat pilihan gambar segitiga">
+              <!-- A: Sembarang -->
+              <polygon points="62,22 22,102 108,102" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+              <text x="65" y="122" text-anchor="middle" font-size="13" font-weight="bold">A</text>
+
+              <!-- B: Sama kaki (dua sisi miring sama panjang, ditandai garis strip) -->
+              <polygon points="200,20 156,102 244,102" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.4"/>
+              <!-- Tanda sama panjang pada kaki kiri & kanan -->
+              <line x1="173" y1="56" x2="183" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+              <line x1="227" y1="56" x2="217" y2="62" stroke="#dc2626" stroke-width="2.2"/>
+              <text x="200" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#0369a1">B</text>
+
+              <!-- C: Sama sisi (3 sisi sama panjang) -->
+              <polygon points="335,22 292,100 378,100" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+              <line x1="308" y1="56" x2="318" y2="62" stroke="#475569" stroke-width="2"/>
+              <line x1="362" y1="56" x2="352" y2="62" stroke="#475569" stroke-width="2"/>
+              <line x1="335" y1="95" x2="335" y2="105" stroke="#475569" stroke-width="2"/>
+              <text x="335" y="122" text-anchor="middle" font-size="13" font-weight="bold">C</text>
+
+              <!-- D: Siku-siku -->
+              <polygon points="435,24 435,102 515,102" fill="#f1f5f9" stroke="#334155" stroke-width="2.2"/>
+              <polyline points="435,88 449,88 449,102" fill="none" stroke="#334155" stroke-width="1.8"/>
+              <text x="470" y="122" text-anchor="middle" font-size="13" font-weight="bold">D</text>
+            </svg>
+          `;
+        }
+
+        if (type === "soal34") {
+          return `
+            <svg width="260" height="145" viewBox="0 0 260 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Persegi panjang panjang 10 cm dan lebar 5 cm">
+              <rect x="65" y="34" width="130" height="72" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+              <text x="130" y="24" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">10 cm</text>
+              <text x="34" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">5 cm</text>
+            </svg>
+          `;
+        }
+
+        if (type === "soal35") {
+          return `
+            <svg width="280" height="160" viewBox="0 0 280 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bangun segi empat dengan sisi 12 cm, 8 cm, 18 cm, 10 cm">
+              <polygon points="75,30 195,30 220,122 55,122" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+              <text x="135" y="21" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">12 cm</text>
+              <text x="236" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">8 cm</text>
+              <text x="138" y="142" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">18 cm</text>
+              <text x="32" y="80" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">10 cm</text>
+            </svg>
+          `;
+        }
+
+        if (type === "soal40") {
+          return `
+            <svg width="280" height="165" viewBox="0 0 280 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Segitiga dengan ukuran 13 cm, 12 cm, dan 24 cm">
+              <polygon points="65,30 65,126 225,126" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+              <!-- Siku-siku -->
+              <polyline points="65,112 79,112 79,126" fill="none" stroke="#16a34a" stroke-width="2"/>
+              <!-- Label ukuran sesuai naskah -->
+              <text x="38" y="82" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">12 cm</text>
+              <text x="165" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">13 cm</text>
+              <text x="145" y="146" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f172a">24 cm</text>
+            </svg>
+          `;
+        }
+
+        return "";
+      } catch (err) {
+        return `<div style="color:#dc2626;font-size:0.85rem;">Ilustrasi tidak dapat ditampilkan.</div>`;
+      }
+    }
+
+    /* ========================================================================
+       STATE APLIKASI & INISIALISASI HALAMAN
+       ======================================================================== */
+    const userAnswers = {}; // { [noSoal]: 'A' | 'B' | 'C' | 'D' }
+    let isSubmitted = false;
+
+    function initQuiz() {
+      try {
+        renderNumberGrid();
+        renderQuestions();
+        updateProgress();
+      } catch (error) {
+        showAlert("Terjadi kesalahan saat memuat soal kuis. Silakan muat ulang halaman.");
+      }
+    }
+
+    function renderNumberGrid() {
+      const grid = document.getElementById("numberGrid");
+      grid.innerHTML = "";
+
+      QUESTIONS.forEach(q => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn";
+        btn.id = `nav-btn-${q.no}`;
+        btn.textContent = q.no;
+        btn.title = `Ke soal nomor ${q.no}`;
+        btn.onclick = () => {
+          const card = document.getElementById(`q-card-${q.no}`);
+          if (card) {
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      QUESTIONS.forEach(q => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.id = `q-card-${q.no}`;
+
+        const svgHtml = q.svgType
+          ? `<div class="svg-container">${renderQuestionSVG(q.svgType)}</div>`
+          : "";
+
+        const keys = ["A", "B", "C", "D"];
+        const optionsHtml = keys
+          .map(key => {
+            const inputId = `q${q.no}_${key}`;
+            return `
+              <label class="option-label" id="opt-label-${q.no}-${key}" for="${inputId}">
+                <input
+                  type="radio"
+                  name="q${q.no}"
+                  id="${inputId}"
+                  value="${key}"
+                  onchange="selectAnswer(${q.no}, '${key}')"
+                />
+                <span class="option-key">${key}</span>
+                <span>${q.options[key]}</span>
+              </label>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="question-top">
+            <div class="q-number">${q.no}</div>
+            <div class="q-text">${q.text}</div>
+          </div>
+          ${svgHtml}
+          <div class="options-grid two-col">${optionsHtml}</div>
+          <div class="review-feedback" id="feedback-${q.no}"></div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    /* ========================================================================
+       INTERAKSI JAWABAN, PROGRES & NOTIFIKASI
+       ======================================================================== */
+    function selectAnswer(no, key) {
+      if (isSubmitted) return;
+
+      userAnswers[no] = key;
+
+      // Perbarui gaya visual opsi pada kartu soal
+      ["A", "B", "C", "D"].forEach(k => {
+        const lbl = document.getElementById(`opt-label-${no}-${k}`);
+        if (lbl) {
+          lbl.classList.toggle("selected", k === key);
+        }
+      });
+
+      const card = document.getElementById(`q-card-${no}`);
+      if (card) card.classList.add("answered-card");
+
+      const navBtn = document.getElementById(`nav-btn-${no}`);
+      if (navBtn) navBtn.classList.add("answered");
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const answered = Object.keys(userAnswers).length;
+      const percent = Math.round((answered / total) * 100);
+
+      document.getElementById("progressText").textContent = `Terjawab: ${answered} / ${total}`;
+      document.getElementById("progressBar").style.width = `${percent}%`;
+      document.getElementById("bottomStatusText").textContent =
+        `${answered} dari ${total} soal telah dijawab (${percent}%)`;
+    }
+
+    function toggleNavDrawer() {
+      const drawer = document.getElementById("navDrawer");
+      const isHidden = drawer.style.display === "none";
+      drawer.style.display = isHidden ? "block" : "none";
+    }
+
+    function showAlert(msg) {
+      const box = document.getElementById("alertBox");
+      document.getElementById("alertMessage").textContent = msg;
+      box.classList.add("show");
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function hideAlert() {
+      document.getElementById("alertBox").classList.remove("show");
+    }
+
+    /* ========================================================================
+       PENGUMPULAN JAWABAN, PERHITUNGAN SKOR & MODE REVIEW
+       ======================================================================== */
+    function submitQuiz() {
+      try {
+        const nameInput = document.getElementById("studentName");
+        const studentName = nameInput.value.trim();
+
+        if (!studentName) {
+          showAlert("Silakan isi Nama Siswa terlebih dahulu sebelum mengumpulkan jawaban!");
+          nameInput.focus();
+          return;
+        }
+
+        const total = QUESTIONS.length;
+        const answeredCount = Object.keys(userAnswers).length;
+
+        if (answeredCount < total) {
+          const sisa = total - answeredCount;
+          showAlert(
+            `Masih ada ${sisa} soal yang belum dijawab. Jawabanmu tetap dikumpulkan, dan soal kosong dihitung salah.`
+          );
+        } else {
+          hideAlert();
+        }
+
+        isSubmitted = true;
+        nameInput.disabled = true;
+
+        // Kunci seluruh radio button
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+          radio.disabled = true;
+        });
+
+        let correctCount = 0;
+        let tbodyHtml = "";
+
+        QUESTIONS.forEach(q => {
+          const chosen = userAnswers[q.no] || null;
+          const isCorrect = chosen === q.correct;
+          if (isCorrect) correctCount++;
+
+          const card = document.getElementById(`q-card-${q.no}`);
+          const navBtn = document.getElementById(`nav-btn-${q.no}`);
+          const feedback = document.getElementById(`feedback-${q.no}`);
+
+          card.classList.remove("answered-card");
+          card.classList.add(isCorrect ? "review-is-correct" : "review-is-wrong");
+
+          navBtn.classList.remove("answered");
+          navBtn.classList.add(isCorrect ? "review-correct" : "review-wrong");
+
+          // Tandai opsi benar & opsi salah yang dipilih siswa
+          ["A", "B", "C", "D"].forEach(k => {
+            const lbl = document.getElementById(`opt-label-${q.no}-${k}`);
+            lbl.classList.remove("selected");
+            if (k === q.correct) {
+              lbl.classList.add("correct-answer");
+            }
+            if (chosen === k && k !== q.correct) {
+              lbl.classList.add("wrong-answer");
+            }
+          });
+
+          // Tampilkan pembahasan singkat
+          feedback.className = `review-feedback show ${isCorrect ? "ok" : "no"}`;
+          const chosenLabel = chosen ? `Jawabanmu: <strong>${chosen}</strong>` : "Kamu <strong>belum menjawab</strong>";
+          feedback.innerHTML = `
+            ${isCorrect ? "&#10004; <strong>Benar!</strong>" : "&#10008; <strong>Kurang tepat.</strong>"}
+            ${chosenLabel} &bull; Kunci: <strong>${q.correct}</strong>.<br/>
+            <span style="font-weight:400;">${q.explanation}</span>
+          `;
+
+          // Baris tabel rekap per nomor
+          tbodyHtml += `
+            <tr>
+              <td><strong>${q.no}</strong></td>
+              <td>${chosen || "<em>-</em>"}</td>
+              <td><strong>${q.correct}</strong></td>
+              <td>
+                <span class="${isCorrect ? "tag-benar" : "tag-salah"}">
+                  ${isCorrect ? "Benar" : (chosen ? "Salah" : "Kosong")}
+                </span>
+              </td>
+            </tr>
+          `;
+        });
+
+        const wrongCount = total - correctCount;
+        const score = Math.round((correctCount / total) * 100);
+
+        document.getElementById("resultStudentTitle").textContent = `Hasil Kuis: ${studentName}`;
+        document.getElementById("finalScore").textContent = score;
+        document.getElementById("correctCount").textContent = correctCount;
+        document.getElementById("wrongCount").textContent = wrongCount;
+        document.getElementById("answeredCountResult").textContent = `${answeredCount} / ${total}`;
+        document.getElementById("summaryTableBody").innerHTML = tbodyHtml;
+
+        let msg = "Terus berlatih ya, kamu pasti bisa lebih baik!";
+        if (score >= 90) msg = "MasyaAllah, luar biasa! Pemahaman matematikamu sangat mantap!";
+        else if (score >= 75) msg = "Bagus sekali! Kamu sudah menguasai sebagian besar materi.";
+        else if (score >= 60) msg = "Cukup baik! Yuk periksa pembahasan soal yang masih salah.";
+
+        document.getElementById("resultEncouragement").textContent = msg;
+
+        // Tampilkan kartu hasil & tombol Ulangi Kuis
+        const resultCard = document.getElementById("resultCard");
+        resultCard.classList.add("show");
+        document.getElementById("bottomRetryBtn").style.display = "inline-flex";
+        document.getElementById("bottomSubmitBtn").disabled = true;
+        document.getElementById("topSubmitBtn").disabled = true;
+
+        resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        showAlert("Gagal menghitung nilai kuis. Silakan coba lagi.");
+      }
+    }
+
+    /* ========================================================================
+       ULANGI KUIS (RESET SELURUH JAWABAN & MODE REVIEW)
+       ======================================================================== */
+    function retryQuiz() {
+      isSubmitted = false;
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+
+      hideAlert();
+      document.getElementById("resultCard").classList.remove("show");
+      document.getElementById("bottomRetryBtn").style.display = "none";
+      document.getElementById("bottomSubmitBtn").disabled = false;
+      document.getElementById("topSubmitBtn").disabled = false;
+
+      const nameInput = document.getElementById("studentName");
+      nameInput.disabled = false;
+
+      // Reset radio & gaya kartu/opsi
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.checked = false;
+        radio.disabled = false;
+      });
+
+      document.querySelectorAll(".option-label").forEach(lbl => {
+        lbl.classList.remove("selected", "correct-answer", "wrong-answer");
+      });
+
+      document.querySelectorAll(".question-card").forEach(card => {
+        card.classList.remove("answered-card", "review-is-correct", "review-is-wrong");
+      });
+
+      document.querySelectorAll(".review-feedback").forEach(fb => {
+        fb.className = "review-feedback";
+        fb.innerHTML = "";
+      });
+
+      document.querySelectorAll(".num-btn").forEach(btn => {
+        btn.classList.remove("answered", "review-correct", "review-wrong");
+      });
+
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function scrollToFirstQuestion() {
+      const el = document.getElementById("questionsStart");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Jalankan inisialisasi saat halaman siap
+    window.addEventListener("DOMContentLoaded", initQuiz);
+  </script>
+</body>
+</html>
